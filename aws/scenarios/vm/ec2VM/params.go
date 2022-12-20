@@ -29,7 +29,7 @@ func WithOS(osType commonos.OSType, arch commonos.Architecture) func(*Params) er
 }
 
 // WithImageName set the name of the Image. `arch` and `osType` must match the AMI requirements.
-func WithImage(imageName string, arch commonos.Architecture, osType commonos.OSType) func(*Params) error {
+func WithImageName(imageName string, arch commonos.Architecture, osType commonos.OSType) func(*Params) error {
 	return func(p *Params) error { return p.common.SetImage(imageName, arch, osType) }
 }
 
