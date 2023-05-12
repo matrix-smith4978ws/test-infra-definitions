@@ -17,10 +17,10 @@ scenario_name = "aws/eks"
         "install_agent": doc.install_agent,
         "agent_version": doc.container_agent_version,
         "stack_name": doc.stack_name,
-        "eks_linux_node_group": doc.linux_node_group,
-        "eks_linux_arm_node_group": doc.linux_arm_node_group,
-        "eks_bottlerocket_node_group": doc.bottlerocket_node_group,
-        "eks_windows_node_group": doc.windows_node_group,
+        "linux_node_group": doc.linux_node_group,
+        "linux_arm_node_group": doc.linux_arm_node_group,
+        "bottlerocket_node_group": doc.bottlerocket_node_group,
+        "windows_node_group": doc.windows_node_group,
     }
 )
 def create_eks(
@@ -28,22 +28,22 @@ def create_eks(
     stack_name: Optional[str] = None,
     install_agent: Optional[bool] = False,
     agent_version: Optional[str] = None,
-    eks_linux_node_group: bool = True,
-    eks_linux_arm_node_group: bool = False,
-    eks_bottlerocket_node_group: bool = False,
-    eks_windows_node_group: bool = False,
+    linux_node_group: bool = True,
+    linux_arm_node_group: bool = False,
+    bottlerocket_node_group: bool = False,
+    windows_node_group: bool = False,
 ):
     """
     Create a new EKS environment. It lasts around 20 minutes.
     """
 
     extra_flags = {}
-    extra_flags["ddinfra:aws/eks/linuxNodeGroup"] = eks_linux_node_group
-    extra_flags["ddinfra:aws/eks/linuxARMNodeGroup"] = eks_linux_arm_node_group
+    extra_flags["ddinfra:aws/eks/linuxNodeGroup"] = linux_node_group
+    extra_flags["ddinfra:aws/eks/linuxARMNodeGroup"] = linux_arm_node_group
     extra_flags[
         "ddinfra:aws/eks/linuxBottlerocketNodeGroup"
-    ] = eks_bottlerocket_node_group
-    extra_flags["ddinfra:aws/eks/windowsNodeGroup"] = eks_windows_node_group
+    ] = bottlerocket_node_group
+    extra_flags["ddinfra:aws/eks/windowsNodeGroup"] = windows_node_group
 
     full_stack_name = deploy(
         ctx,
